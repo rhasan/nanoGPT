@@ -1,7 +1,58 @@
 # nanoGPT
 This is my attempt to following along Andrej Karpathy's Neural Networks: Zero to Hero lecture series.
 
-The lectures cover neural networks and starts at the basics. It gradually introduces topics like training a neural network, building langauge models, transforers, and tokenizers,
+The lectures cover neural networks and starts at the basics. It gradually introduces topics like training a neural network, building langauge models, transformers, and tokenizers,
+
+---
+
+## Setup
+
+Dependencies are managed with [uv](https://docs.astral.sh/uv/). The environment lives in
+`.venv/` and is git-ignored; `pyproject.toml`, `uv.lock` and `.python-version` are committed,
+so the exact versions are reproducible.
+
+```bash
+uv sync          # creates .venv/ and installs everything (first run downloads PyTorch)
+uv run jupyter lab
+```
+
+`uv run` activates the environment for you, so there is no need to `source` anything.
+In JupyterLab, pick the default **Python 3** kernel — it is this project's `.venv`.
+
+To run a notebook headlessly instead:
+
+```bash
+cd makemore && uv run jupyter execute makemore_part1_bigrams.ipynb
+```
+
+### Graphviz
+
+The micrograd notebook draws the expression DAG with `draw_dot()`. The `graphviz` Python
+package is only a wrapper around the `dot` executable, which is a **separate system
+install**:
+
+```bash
+winget install Graphviz.Graphviz   # Windows
+brew install graphviz              # macOS
+sudo apt install graphviz          # Debian/Ubuntu
+```
+
+The notebook's first graphviz cell locates `dot` in the usual install directories, so it
+works even when `dot` is not on `PATH` (the common case on Windows after a silent install).
+If you would rather fix it permanently, add the install's `bin` directory to `PATH` — on
+Windows that is `C:\Program Files\Graphviz\bin`.
+
+### A note on Windows and UTF-8
+
+Some Jupyter command-line tools read notebooks using the legacy `cp1252` locale encoding
+and choke on non-ASCII characters. If you hit a `UnicodeDecodeError`, enable Python's
+UTF-8 mode:
+
+```bash
+PYTHONUTF8=1 uv run jupyter execute <notebook>
+```
+
+Interactive JupyterLab is unaffected.
 
 ---
 

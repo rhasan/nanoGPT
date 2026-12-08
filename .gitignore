@@ -1,1 +1,23 @@
+# macOS
 .DS_Store
+
+# uv / virtual environment
+# NOTE: pyproject.toml, uv.lock and .python-version are intentionally committed.
+.venv/
+venv/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+.jupyter/
+*.ipynb~
+
+# Editors
+.idea/
+.vscode/
